@@ -1,0 +1,96 @@
+# =============================================================================
+# Ship AI Voice NPC — .gitignore
+# =============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+lib/
+lib64/
+sdist/
+var/
+wheels/
+share/
+python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Virtual environments ---
+venv/
+.env/
+ENV/
+env/
+.venv
+
+# --- Environment & secrets ---
+.env
+.env.local
+.env.*.local
+
+# --- IDE / Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Thumbs
+Thumbs.db
+
+# --- Testing artifacts ---
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# note: test_recording.wav is intentionally NOT ignored — keep for git tracking
+
+# --- Python packaging ---
+*.whl
+*.tar.gz
+*.zip
+*.egg
+
+# --- Docker ---
+.dockerignore
+
+# --- ngrok ---
+# note: ngrok.yml is intentionally NOT ignored — keep for git tracking
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- Windows ---
+Windows/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+project-submission-details.txt
+
+# note: log files and temp files are intentionally NOT ignored — keep for git tracking
+# =============================================================================
+# End of .gitignore
+# =============================================================================
+"recording-twilio-hackathon-2026-2.mp4" 
+*.mp4
+*.wav
+.env
+*.mp4
+*.wav
+.env

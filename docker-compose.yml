@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  ship-ai:
+    build: .
+    container_name: ship-ai-npc
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - PUBLIC_URL=${PUBLIC_URL}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Optional: ngrok tunnel for local development
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ship-ai-ngrok
+    command: http ship-ai:8000 --log=stdout
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    ports:
+      - "4040:4040"  # ngrok web interface
+    depends_on:
+      - ship-ai
+    profiles:
+      - tunnel
