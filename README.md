@@ -32,7 +32,7 @@ A cold, precise, corporate starship AI (MOTHER, USCSS Nostromo) that answers pho
 |-------------|---------|
 | **Python** | 3.11+ (found at `C:\Users\cheta\AppData\Local\Programs\Python\Python311\python.exe`) |
 | **Twilio Account** | Free trial: https://www.twilio.com/try-twilio |
-| **Twilio Phone Number** | Provisioned number (e.g., `+18626402203`) |
+| **Twilio Phone Number** | Provisioned number (e.g., `+1<number>`) |
 | **Deepgram API Key** | STT: https://console.deepgram.com/ |
 | **NVIDIA NIM API Key** | LLM: https://build.nvidia.com/ |
 | **ngrok** | For public HTTPS tunnel: https://ngrok.com/ |
@@ -79,7 +79,7 @@ Edit `.env` with your values:
 # =============================================================================
 TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 TWILIO_AUTH_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-TWILIO_PHONE_NUMBER=+18626402203
+TWILIO_PHONE_NUMBER=+1<number>
 
 # =============================================================================
 # REQUIRED - NVIDIA NIM (LLM)
@@ -176,7 +176,7 @@ Forwarding                    https://abc123.ngrok-free.app -> http://localhost:
 ## 📞 Twilio Configuration
 
 1. Go to [Twilio Console → Phone Numbers](https://console.twilio.com/phone-numbers/incoming)
-2. Click your number (`+18626402203`)
+2. Click your number (`+1<number>`)
 3. Under **Voice & Fax** → **A CALL COMES IN**:
    - **Webhook**: `https://<YOUR-NGROK-URL>/webhook/voice`
    - **HTTP POST**
@@ -191,7 +191,7 @@ Forwarding                    https://abc123.ngrok-free.app -> http://localhost:
 
 ## 📱 Make the Call
 
-Call **+18626402203** from your mobile phone.
+Call **+1<number>** from your mobile phone.
 
 MOTHER will answer with:  
 *"Welcome aboard the USCSS Nostromo. I am MOTHER, your ship's computer. All systems nominal. How may I assist you, crew member?"*
@@ -206,7 +206,7 @@ Then speak your question. MOTHER will listen, process, and respond.
 |------|-----|----------|
 | Health endpoint | Open `https://<NGROK-URL>/health` in browser | `{"status": "operational", "ship": "USCSS NOSTROMO", "ai": "MOTHER"}` |
 | Demo UI (text-only) | Open `https://<NGROK-URL>/demo` | Browser interface to text-chat with MOTHER |
-| Live call | Call `+18626402203` from mobile | MOTHER answers and responds to your voice |
+| Live call | Call `+1<number>` from mobile | MOTHER answers and responds to your voice |
 
 Run the full pipeline test locally:
 
@@ -325,18 +325,6 @@ min_speech_ms: int = 300         # Minimum utterance duration
 
 ---
 
-## ✅ Demonstration Status (verified)
-
-Pipeline components were live-tested against the real APIs in `.env`:
-
-| Component | Status | Notes |
-|-----------|--------|-------|
-| NIM LLM (MOTHER persona) | ✅ Working | ~4-5s response, terse ship-computer tone |
-| Deepgram STT (nova-2, μ-law 8kHz) | ✅ Working | `listen.asynclive.v("1")` |
-| pyttsx3 TTS (local SAPI, μ-law 8kHz) | ✅ Working | Open-source, offline, no API key, no payment |
-| Twilio Media Streams WebSocket | ✅ Routes registered | `/media-stream/{call_sid}` |
-| FastAPI app | ✅ Imports cleanly | All 10 routes registered |
-
 ### TTS — open-source replacement for ElevenLabs
 ElevenLabs free tier blocks library voices via API (HTTP 402). The pipeline now uses **pyttsx3** (Microsoft SAPI voices — Zira, David, Hazel on Windows):
 - ✅ Completely free, no API key, no signup
@@ -352,17 +340,6 @@ ElevenLabs free tier blocks library voices via API (HTTP 402). The pipeline now 
 2. **Deepgram `utterance_end_ms`** — removed; it causes HTTP 400 (WebSocket rejected). `endpointing` handles end-of-speech instead.
 3. **TTS provider** — replaced ElevenLabs `convert_as_stream` with pyttsx3 local synthesis (`pip install pyttsx3`).
 4. **ngrok path** — real ngrok at `C:\Users\cheta\AppData\Local\ngrok\ngrok.exe` (Chocolatey shim is broken).
-
----
-
-## 🏆 Hackathon Tips
-
-1. **Pre-record a demo video** — network issues happen; have a backup.
-2. **Test with a real phone** — audio quality differs from the demo UI.
-3. **Monitor latency** — add `time.perf_counter()` logs at each pipeline stage.
-4. **ngrok URLs change** on restart — update `.env` + Twilio each time.
-5. **TTS is robotic** — pyttsx3 is free but not premium; manage expectations.
-
 ---
 
 ## 📄 License
